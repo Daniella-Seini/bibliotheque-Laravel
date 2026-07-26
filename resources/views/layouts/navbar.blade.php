@@ -1,12 +1,29 @@
-<nav class="admin-navbar">
-    <a href="/admin">🏠 Dashboard</a>
-    <a href="/admin/livres">📚 Livres</a>
-    <a href="/admin/horaires">🕒 Horaires</a>
+<nav class="navbar">
 
-    <form action="/logout" method="POST" style="display:inline;">
-        @csrf
-        <button class="btn-logout">🚪 Déconnexion</button>
-    </form>
+    <a href="/" class="{{ request()->is('/') ? 'active' : '' }}">
+        Accueil
+    </a>
+
+    <a href="/livres" class="{{ request()->is('livres') ? 'active' : '' }}">
+        Livres
+    </a>
+
+    <a href="/propos" class="{{ request()->is('propos') ? 'active' : '' }}">
+        À propos
+    </a>
+
+    <a href="/planning" class="{{ request()->is('planning') ? 'active' : '' }}">
+        Planning
+    </a>
+
+    <a href="/carte" class="{{ request()->is('carte') ? 'active' : '' }}">
+        Carte
+    </a>
+
+    <a href="/contact" class="{{ request()->is('contact') ? 'active' : '' }}">
+        Contact
+    </a>
+
 </nav>
 <style>
     .admin-navbar{
@@ -26,7 +43,21 @@
     .admin-navbar a:hover{
         color:#f1c40f;
     }
+    
+    .navbar a.active {
+        color: #d16ba5;
+        position: relative;
+    }
 
+    .navbar a.active::after {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: #d16ba5;
+    }
     .btn-logout{
         background:#e74c3c;
         color:white;

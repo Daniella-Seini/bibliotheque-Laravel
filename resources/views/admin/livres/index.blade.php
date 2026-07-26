@@ -16,7 +16,7 @@
     </a>
 </div>
 
-<div class="grille-admin">
+<div class="grille-admin" >
 
 @foreach($livres as $livre)
 
@@ -92,7 +92,7 @@
 }
 .grille-admin{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
     gap:25px;
 }
 
@@ -106,7 +106,7 @@
 .carte-admin img,
 .image-vide{
     width:100%;
-    height:230px;
+    height:150px;
 }
 
 .image-vide{

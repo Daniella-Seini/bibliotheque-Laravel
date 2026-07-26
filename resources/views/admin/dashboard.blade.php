@@ -3,7 +3,14 @@
 
 @section('contenu')
 
-<h1 class="titre-page">📊 Tableau de bord</h1>
+<div class="titre-dashboard">
+    <img
+        src="{{ asset('images/img2.jpeg') }}"
+        alt="Logo Bibliothèque Roulante"
+    >
+
+    <h1>Tableau de bord</h1>
+</div>
 
 <div class="cartes-stats">
 
@@ -12,15 +19,25 @@
         <p>Total livres</p>
     </div>
 
-    <div class="carte-stat">
-        <h2>{{ $livresDisponibles }}</h2>
-        <p>Livres disponibles</p>
-    </div>
+   <a
+        href="{{ route('admin.livres.disponibles') }}"
+        class="lien-carte-stat"
+    >
+        <div class="carte-stat">
+            <h2>{{ $livresDisponibles }}</h2>
+            <p>Livres disponibles</p>
+        </div>
+    </a>
 
-    <div class="carte-stat">
-        <h2>{{ $livresIndisponibles }}</h2>
-        <p>Livres indisponibles</p>
-    </div>
+   <a
+        href="{{ route('admin.livres.indisponibles') }}"
+        class="lien-carte-stat"
+    >
+        <div class="carte-stat">
+            <h2>{{ $livresIndisponibles }}</h2>
+            <p>Livres indisponibles</p>
+        </div>
+    </a>
 
 </div>
 
@@ -44,6 +61,28 @@
 </section>
 
 <style>
+.titre-dashboard{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin-bottom:30px;
+}
+
+.titre-dashboard img{
+    width:48px;
+    height:48px;
+    min-width:48px;
+    object-fit:cover;
+    border-radius:12px;
+    box-shadow:0 7px 18px rgba(38,59,114,.15);
+}
+
+.titre-dashboard h1{
+    margin:0;
+    color:#263b72;
+    font-size:clamp(27px,4vw,42px);
+}
 .titre-page{
     text-align:center;
     margin-bottom:30px;
@@ -62,7 +101,7 @@
     padding:30px;
     border-radius:18px;
     text-align:center;
-    box-shadow:0 6px 18px rgba(0,0,0,.08);
+        box-shadow: 0 8px 7px 3px rgb(200 176 231);
 }
 
 .carte-stat h2{
@@ -82,7 +121,24 @@
     justify-content:center;
     margin-bottom:35px;
 }
+.lien-carte-stat{
+    display:block;
+    color:inherit;
+    text-decoration:none;
+    min-width:0;
+}
 
+.lien-carte-stat .carte-stat{
+    cursor:pointer;
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.lien-carte-stat:hover .carte-stat{
+    transform:translateY(-5px);
+    box-shadow:0 16px 32px rgba(38,59,114,.16);
+}
 .actions-rapides a{
     background:#263b72;
     color:white;

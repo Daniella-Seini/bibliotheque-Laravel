@@ -3,7 +3,7 @@
 
 @section('contenu')
 
-<<h1 class="titre-page">📅 Gestion du planning</h1>
+<h1 class="titre-page">📅 Gestion du planning</h1>
 @if (session('success'))
     <div class = "message-success">
         {{session ('success')}}

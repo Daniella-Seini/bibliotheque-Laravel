@@ -3,7 +3,7 @@
 
 @section('contenu')
 
-<h1 class="titre-page">📍 Zones desservies</h1>
+<h1 class="titre-page"><i class="bi bi-geo-alt feature-icon"></i> Géolocalisation</h1>
 
 <section class="bloc-carte">
 
@@ -18,8 +18,8 @@
         <ul>
             <li>Ville : Douala</li>
             <li>Lieu : Tradex Borne 10</li>
-            <li>Quartier : Maison blanche</li>
-            <li>Repère : station Tradex Borne 10 et alentours</li>
+            <li>Quartier : Songa-Boko</li>
+            <li>Repère : Maison blanche Petit-Robert </li>
         </ul>
     </div>
 

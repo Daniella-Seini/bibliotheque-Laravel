@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Livre;
+use App\Models\Emprunt;
 
 class DashboardController extends Controller
 {
@@ -23,5 +24,23 @@ class DashboardController extends Controller
             'livresIndisponibles',
             'derniersLivres'
         ));
+    }
+    public function livresDisponibles()
+    {
+        $livres = Livre::where('disponibilite', 'Disponible')
+            ->orderBy('titre', 'asc')
+            ->get();
+
+        return view('admin.livres.disponibles', compact('livres'));
+    }
+
+    public function livresIndisponibles()
+    {
+        $emprunts = Emprunt::with('livre')
+            ->where('retourne', false)
+            ->latest('date_emprunt')
+            ->get();
+
+        return view('admin.livres.indisponibles', compact('emprunts'));
     }
 }

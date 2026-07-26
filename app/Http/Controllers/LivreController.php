@@ -15,6 +15,7 @@ class LivreController extends Controller
             return $query->where('titre', 'like', '%' . $recherche . '%')
                         ->orWhere('auteur', 'like', '%' . $recherche . '%');
         })->latest()->get();
+        
 
         return view('livres', compact('livres', 'recherche'));
     }

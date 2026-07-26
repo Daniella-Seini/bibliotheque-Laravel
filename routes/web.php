@@ -8,6 +8,8 @@ use App\Http\Controllers\AccueilController;
 use App\Http\Controllers\Admin\HoraireController;
 use App\Http\Controllers\PlanningController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Admin\EmpruntController;
+
 
 Route::get('/', [AccueilController::class, 'index']);
 
@@ -44,15 +46,25 @@ Route::post('/admin/login', [AuthController::class, 'authenticate']);
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-Route::prefix('admin')->group(function () {
+Route::prefix('admin')
+    ->middleware('admin')
+    ->name('admin.')
+    ->group(function () {
 
-    Route::get('/', [DashboardController::class, 'index'])
-        ->name('admin.dashboard');
+        Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::get('/livres', [LivreController::class, 'index'])
-        ->name('admin.livres.index');
+        Route::resource('livres', LivreController::class);
 
-    Route::get('/horaires', [HoraireController::class, 'index'])
-        ->name('admin.horaires.index');
+        Route::resource('horaires', HoraireController::class)->only(['index', 'update']);
 
-});
+        Route::get('/emprunts', [EmpruntController::class, 'index'])->name('emprunts.index');
+        Route::post('/emprunts', [EmpruntController::class, 'store'])->name('emprunts.store');
+        Route::post('/emprunts/{emprunt}/retour', [EmpruntController::class, 'retour'])->name('emprunts.retour');
+        
+
+        Route::get('livres-disponibles', [DashboardController::class, 'livresDisponibles'])
+            ->name('livres.disponibles');
+
+        Route::get('livres-indisponibles', [DashboardController::class, 'livresIndisponibles'])
+            ->name('livres.indisponibles');
+    });
